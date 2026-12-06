@@ -1,0 +1,25 @@
+Attention in Neural Networks
+
+Queries, keys, and values
+A query describes what the current position is looking for. A key describes what a source position offers for comparison. A value carries the information that can be passed to the output.
+
+Self-attention
+Self-attention draws queries, keys, and values from the same input sequence. Learned projection matrices produce the queries, keys, and values. Attention weights depend on the current input rather than being fixed learned parameters.
+
+Scaled dot-product attention
+Dot products compare a query with the keys. The scores are divided by the square root of the key dimension. Softmax is applied across keys separately for each query. The output is the weighted sum of the values. Attention(Q,K,V) = softmax(QK^T / sqrt(d_k)) V.
+
+Soft attention
+Soft attention distributes weight across multiple source positions and takes a weighted combination of values. For example, weights of 0.75 and 0.25 applied to scalar values 4 and 8 produce an output of 5.
+
+Hard attention
+Hard attention selects a discrete source position instead of averaging all positions. For example, selecting the first position with value 4 produces an output of 4. Discrete selection can make gradient-based training more difficult.
+
+Cross-attention
+Cross-attention obtains queries from one sequence and keys and values from another. In translation, the decoder can query representations produced by the encoder.
+
+Causal masking
+A causal mask prevents a position from attending to later tokens. Masked scores are excluded before softmax. This lets a decoder predict the next token without using future tokens.
+
+Multi-head attention
+Multi-head attention applies attention in parallel using different learned projections. The heads can capture different relationships. Their outputs are concatenated and then projected.

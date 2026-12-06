@@ -1,0 +1,16 @@
+services:
+  revision-kit:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8000"
+    environment:
+      AI_MODE: "${AI_MODE:-demo}"
+      AI_API_KEY: "${AI_API_KEY:-}"
+      AI_BASE_URL: "${AI_BASE_URL:-https://api.openai.com/v1}"
+      AI_CHAT_MODEL: "${AI_CHAT_MODEL:-gpt-4.1-mini}"
+      AI_EMBED_MODEL: "${AI_EMBED_MODEL:-text-embedding-3-small}"
+      ACCESS_CODE: "${ACCESS_CODE:-}"
+    volumes:
+      - revision-data:/data
+volumes:
+  revision-data:
